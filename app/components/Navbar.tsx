@@ -431,7 +431,7 @@ return (
                 className="font-bold text-base"
                 style={{ color: "#ffffff", letterSpacing: "0.08em" }}
               >
-                Garlo
+                Julietas Flowers
               </span>
               <button
                 onClick={() => setMobileOpen(false)}
