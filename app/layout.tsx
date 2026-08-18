@@ -1,111 +1,97 @@
 import "./globals.css";
-
-import Footer from "./components/Footer";
-import { cookies } from "next/headers";
-import Navbar from "./components/Navbar";
-import { UserProvider } from "./context/UserContext";
 import { OnboardingProvider } from "./context/OnboardingContext";
 import { ToastProvider } from "./context/ToastContext";
 import LayoutContentClient from "./components/LayoutContentClient";
 import { StructuredData } from "./components/StructuredData";
 import type { Metadata, Viewport } from "next";
-import { Source_Serif_4 } from "next/font/google";
+import { Cormorant_Garamond } from "next/font/google";
+import { Inter } from "next/font/google";
 
-// ISR Global
+// ISR Global: Revalidar sitio cada 30 minutos
+// Optimiza regeneración de página principal y otros contenidos estáticos
 export const revalidate = 1800;
 
-// Cambiar cuando tengas el dominio definitivo
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://somethingbluestudio.com";
-
-const SITE_NAME = "Something Blue | Diseño Gráfico, Eventos y Branding Ecuador";
-
-const sourceSerif4 = Source_Serif_4({
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://julietasflowers.com"; // TODO: confirmar dominio real de producción
+const SITE_NAME = "Julietas Flowers";
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "600"],
   style: ["normal", "italic"],
-  variable: "--font-source-serif-4",
+  variable: "--font-cormorant-garamond",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Something Blue | Diseño Gráfico, Eventos y Branding en Ecuador",
-    template: "%s | Something Blue",
+    default: "Julietas Flowers | Florería en Samborondón, Ecuador",
+    template: "%s | Julietas Flowers",
   },
-
   description:
-    "Events & Branding, productos únicos y personalizados. Personalizamos productos para todos tus eventos, con envíos a todo el Ecuador.",
-
+    "Creamos emociones con cada flor. Arreglos florales personalizados y experiencias únicas en Samborondón, con envíos a todo Ecuador.",
   keywords: [
-    "diseño gráfico Ecuador",
-    "branding para eventos Ecuador",
-    "productos personalizados Ecuador",
-    "gift shop Ecuador",
-    "regalos personalizados eventos",
-    "decoración de eventos Ecuador",
-    "Something Blue",
-    "Paula Ferretti diseño",
-    "productos para bodas Ecuador",
-    "papelería personalizada Ecuador",
-    "branding de marca Ecuador",
-    "diseño de eventos Ecuador",
+    "florería Samborondón",
+    "arreglos florales Ecuador",
+    "rosas a domicilio Ecuador",
+    "regalos con flores Ecuador",
+    "flores personalizadas Samborondón",
+    "Julietas Flowers",
+    "florería Entre Ríos Samborondón",
+    "flores para ocasiones especiales",
+    "arreglos de rosas Ecuador",
+    "detalles florales Ecuador",
   ],
-
-  creator: SITE_NAME,
-
-  publisher: SITE_NAME,
-
+  creator: "Julietas Flowers",
   metadataBase: new URL(SITE_URL),
-
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon-16x16.png",
     apple: "/apple-touch-icon.png",
   },
-
   manifest: "/site.webmanifest",
 
+  // Open Graph - Redes Sociales
   openGraph: {
     type: "website",
     locale: "es_EC",
     url: SITE_URL,
     siteName: SITE_NAME,
-
-    title: "Something Blue | Diseño Gráfico, Eventos y Branding",
-
+    title: "Julietas Flowers | Florería en Samborondón",
     description:
-      "Events & Branding, productos únicos y personalizados. Personalizamos productos para todos tus eventos, con envíos a todo el Ecuador.",
-
+      "Creamos emociones con cada flor. Arreglos florales personalizados y experiencias únicas, con envíos a todo Ecuador.",
     images: [
       {
         url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Something Blue - Diseño Gráfico y Branding",
+        alt: "Julietas Flowers - Arreglos florales personalizados",
+        type: "image/jpeg",
       },
     ],
   },
 
+  // Twitter Card
   twitter: {
     card: "summary_large_image",
-
-    title: "Something Blue",
-
+    title: "Julietas Flowers | Florería en Samborondón",
     description:
-      "Events & Branding, productos únicos y personalizados con envíos a todo el Ecuador.",
-
+      "Creamos emociones con cada flor. Envíos a todo Ecuador desde Samborondón.",
     images: [`${SITE_URL}/twitter-image.jpg`],
   },
 
+  // Canonícal URL
   alternates: {
     canonical: SITE_URL,
   },
 
+  // Robots
   robots: {
     index: true,
     follow: true,
-
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
@@ -115,19 +101,22 @@ export const metadata: Metadata = {
     },
   },
 
+  // Verificación
   verification: {
-    google: "", // colocar Search Console cuando el dominio esté activo
+    google: "tu-codigo-google-search-console", // Reemplazar con tu código
   },
 
+  // Apple
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
     title: SITE_NAME,
   },
 
-  category: "Diseño y Eventos",
+  category: "Florería y Regalos",
 };
 
+// Viewport export - separate from metadata in Next.js 16
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -135,20 +124,13 @@ export const viewport: Viewport = {
   userScalable: true,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={sourceSerif4.variable}>
+    <html lang="es" className={`${cormorantGaramond.variable} ${inter.variable}`}>
       <head>
-        {/* Google Analytics */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-K1Q0MYDSKF"
-        />
-
+                {/* Google Analytics gtag.js - insertado justo después de <head> */}
+        {/* TODO: reemplazar G-K1Q0MYDSKF por el ID de GA4 de Julietas Flowers */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-K1Q0MYDSKF"></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -159,33 +141,15 @@ export default function RootLayout({
             `,
           }}
         />
-
-        <link
-          href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
-          rel="stylesheet"
-        />
-
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
-          rel="stylesheet"
-        />
-
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
         <StructuredData />
       </head>
-
-      <body className="relative min-h-screen">
-
-        {/* Capa oscura */}
-        <div className="fixed inset-0 -z-10 bg-black/45" />
-
+      <body className="relative">
         <ToastProvider>
           <OnboardingProvider>
-            <LayoutContentClient>
-              {children}
-            </LayoutContentClient>
+            <LayoutContentClient>{children}</LayoutContentClient>
           </OnboardingProvider>
         </ToastProvider>
-
       </body>
     </html>
   );

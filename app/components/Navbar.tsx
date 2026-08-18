@@ -204,8 +204,8 @@ return (
               className="hidden lg:flex items-center leading-none"
             >
               <Image
-                src="/logo_demo3.png"
-                alt="logo"
+                src="/logo_julietas.png"
+                alt= "logo"
                 width={190}
                 height={60}
                 priority
@@ -221,8 +221,8 @@ return (
               className="pointer-events-auto flex flex-col items-center leading-none"
             >
               <Image
-                src="/logo_demo3.png"
-                alt="Logo"
+                src="/logo_julietas.png"
+                alt="Art Design MAKR"
                 width={180}
                 height={62}
                 priority
@@ -245,7 +245,7 @@ return (
                 </button>
               ) : (
                 <form
-                  className="absolute right-0 top-full mt-2 w-[min(75vw,300px)] md:w-[min(92vw,420px)] rounded-2xl border shadow-2xl z-50 overflow-hidden"
+                  className="absolute right-0 top-full mt-2 w-[min(75vw,300px)] md:w-[min(92vw,420px) rounded-2xl border shadow-2xl z-50 overflow-hidden"
                   style={{ background: "#000000", borderColor: "rgba(255,255,255,0.15)" }}
                   onSubmit={(e) => { e.preventDefault(); handleSearch(); }}
                 >
@@ -261,7 +261,7 @@ return (
                       type="text"
                       placeholder="Buscar un producto..."
                       className="bg-transparent outline-none text-sm flex-1 text-body"
-                      style={{ color: "black", minWidth: 140 }}
+                      style={{ color: "white", minWidth: 140 }}
                       autoComplete="off"
                       value={searchValue}
                       onChange={(e) => setSearchValue(e.target.value)}
@@ -414,7 +414,7 @@ return (
       {mobileOpen && (
         <>
         <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm mb-12"
+          className="fixed inset-0 z-[99999] bg-black/70 backdrop-blur-sm mb-12"
           onClick={() => setMobileOpen(false)}
         >
           <div
@@ -431,7 +431,7 @@ return (
                 className="font-bold text-base"
                 style={{ color: "#ffffff", letterSpacing: "0.08em" }}
               >
-                Something blue Studio
+                Garlo
               </span>
               <button
                 onClick={() => setMobileOpen(false)}
