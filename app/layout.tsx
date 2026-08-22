@@ -11,8 +11,8 @@ import { Inter } from "next/font/google";
 // Optimiza regeneración de página principal y otros contenidos estáticos
 export const revalidate = 1800;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://julietasflowers.com"; // TODO: confirmar dominio real de producción
-const SITE_NAME = "Julietas Flowers";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://kicksgolden.com"; // TODO: confirmar dominio real de producción
+const SITE_NAME = "Kicks Golden";
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "600"],
@@ -27,24 +27,23 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Julietas Flowers | Florería en Samborondón, Ecuador",
-    template: "%s | Julietas Flowers",
+    default: "Kicks Golden | Sneakers en Ecuador",
+    template: "%s | Kicks Golden",
   },
   description:
-    "Creamos emociones con cada flor. Arreglos florales personalizados y experiencias únicas en Samborondón, con envíos a todo Ecuador.",
+    "Kicks Golden, sneakers en Ecuador con más de 5 años en el mercado y más de 4620 pares vendidos. Bodegas en Guayaquil.",
   keywords: [
-    "florería Samborondón",
-    "arreglos florales Ecuador",
-    "rosas a domicilio Ecuador",
-    "regalos con flores Ecuador",
-    "flores personalizadas Samborondón",
-    "Julietas Flowers",
-    "florería Entre Ríos Samborondón",
-    "flores para ocasiones especiales",
-    "arreglos de rosas Ecuador",
-    "detalles florales Ecuador",
+    "sneakers Ecuador",
+    "zapatillas Ecuador",
+    "tenis Guayaquil",
+    "Kicks Golden",
+    "sneakers Guayaquil",
+    "zapatillas originales Ecuador",
+    "tienda de sneakers Ecuador",
+    "zapatos deportivos Guayaquil",
+    "sneakers importados Ecuador",
   ],
-  creator: "Julietas Flowers",
+  creator: "Kicks Golden",
   metadataBase: new URL(SITE_URL),
   icons: {
     icon: "/favicon.ico",
@@ -59,15 +58,15 @@ export const metadata: Metadata = {
     locale: "es_EC",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Julietas Flowers | Florería en Samborondón",
+    title: "Kicks Golden | Sneakers en Ecuador",
     description:
-      "Creamos emociones con cada flor. Arreglos florales personalizados y experiencias únicas, con envíos a todo Ecuador.",
+      "Sneakers en Ecuador con más de 5 años en el mercado y más de 4620 pares vendidos. Bodegas en Guayaquil.",
     images: [
       {
         url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Julietas Flowers - Arreglos florales personalizados",
+        alt: "Kicks Golden - Sneakers Ecuador",
         type: "image/jpeg",
       },
     ],
@@ -76,9 +75,9 @@ export const metadata: Metadata = {
   // Twitter Card
   twitter: {
     card: "summary_large_image",
-    title: "Julietas Flowers | Florería en Samborondón",
+    title: "Kicks Golden | Sneakers en Ecuador",
     description:
-      "Creamos emociones con cada flor. Envíos a todo Ecuador desde Samborondón.",
+      "Sneakers en Ecuador con más de 5 años en el mercado. Bodegas en Guayaquil.",
     images: [`${SITE_URL}/twitter-image.jpg`],
   },
 
@@ -113,7 +112,7 @@ export const metadata: Metadata = {
     title: SITE_NAME,
   },
 
-  category: "Florería y Regalos",
+  category: "Calzado y Sneakers",
 };
 
 // Viewport export - separate from metadata in Next.js 16
@@ -129,7 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es" className={`${cormorantGaramond.variable} ${inter.variable}`}>
       <head>
                 {/* Google Analytics gtag.js - insertado justo después de <head> */}
-        {/* TODO: reemplazar G-K1Q0MYDSKF por el ID de GA4 de Julietas Flowers */}
+        {/* TODO: reemplazar G-K1Q0MYDSKF por el ID de GA4 de Kicks Golden */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-K1Q0MYDSKF"></script>
         <script
           dangerouslySetInnerHTML={{

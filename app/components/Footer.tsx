@@ -26,12 +26,12 @@ const IconWhatsApp = () => (
 );
 
 const socialLinks = [
-  { href: "https://www.instagram.com/julietas_flowers/", label: "Instagram", Icon: IconInstagram },
+  { href: "https://www.instagram.com/kicks_goldenec/", label: "Instagram", Icon: IconInstagram },
 ];
 
 // 👉 Información del negocio
-const WHATSAPP_NUMBER = "593967760599"; // solo números, con código de país, sin '+' ni espacios
-const WHATSAPP_DISPLAY = "+593 96 776 0599"; // como se muestra al usuario
+const WHATSAPP_NUMBER = "593978886850"; // solo números, con código de país, sin '+' ni espacios
+const WHATSAPP_DISPLAY = "+593 97 888 6850"; // como se muestra al usuario
 
 const Footer: React.FC = () => {
   const pathname = usePathname();
@@ -79,7 +79,7 @@ const Footer: React.FC = () => {
             {/* Columna 1: Información de la tienda */}
             <div className="flex flex-col items-center md:items-start text-center md:text-left gap-1">
               <span className="text-base font-bold tracking-wide text-white">
-                Julietas Flowers
+                Kicks Golden
               </span>
 
               {instagramEnabled && instagramFollowers !== null && instagramFollowers > 0 && (
@@ -92,11 +92,11 @@ const Footer: React.FC = () => {
               )}
 
               <div className="text-xs text-white/60 mt-1 max-w-[220px]">
-                <p>Creamos emociones con cada flor</p>
-                <p>Arreglos personalizados & experiencias únicas</p>
+                <p>Sneakers Ecuador · +5 años en el mercado</p>
+                <p>+4620 sneakers vendidos</p>
                 <p className="flex items-center gap-1 justify-center md:justify-start mt-0.5">
                   <IconLocation />
-                  Entre Ríos, Samborondón, Ecuador
+                  Bodegas en Guayaquil, Ecuador
                 </p>
               </div>
             </div>
@@ -116,7 +116,7 @@ const Footer: React.FC = () => {
                     <li key={label}>
                       <a
                         href={href}
-                        className="flex items-center justify-center w-9 h-9 rounded-full border border-white/15 text-white transition-colors hover:bg-[#E85D9C] hover:border-[#E85D9C] hover:text-black"
+                        className="flex items-center justify-center w-9 h-9 rounded-full border border-white/15 text-white transition-colors hover:bg-[#D4AF37] hover:border-[#D4AF37] hover:text-black"
                         target="_blank"
                         rel="noreferrer"
                         title={label}
@@ -142,7 +142,7 @@ const Footer: React.FC = () => {
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 text-xl text-white/70 hover:text-[#E85D9C] transition-colors"
+                className="flex items-center gap-2 text-xl text-white/70 hover:text-[#D4AF37] transition-colors"
                 onClick={() => trackLinkClick().catch(console.error)}
               >
                 <span>{WHATSAPP_DISPLAY}</span>
@@ -160,11 +160,11 @@ const Footer: React.FC = () => {
         {/* Copyright row */}
         <div className={styles.ftCopyRow}>
           <p className="text-xs text-white/50">
-            © {new Date().getFullYear()} Julietas Flowers. Todos los derechos reservados.
+            © {new Date().getFullYear()} Kicks Golden. Todos los derechos reservados.
           </p>
           <div className={styles.ftCopyRight}>
             <div className="flex items-center gap-1.5 text-xs text-white/60">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#E85D9C]" />
+              <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
               Hecho en Ecuador
             </div>
 
@@ -172,7 +172,7 @@ const Footer: React.FC = () => {
               href="https://www.instagram.com/hector.cobena/"
               target="_blank"
               rel="noreferrer"
-              className="text-xs text-white/50 hover:text-[#E85D9C] transition-colors"
+              className="text-xs text-white/50 hover:text-[#D4AF37] transition-colors"
               onClick={() => trackLinkClick().catch(console.error)}
             >
               Desarrollado por Héctor Cobeña
