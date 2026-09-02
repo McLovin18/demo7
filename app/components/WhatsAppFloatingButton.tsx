@@ -109,7 +109,7 @@ const WhatsAppFloatingButton: React.FC = () => {
       `}</style>
 
       <a
-        href="https://wa.me/593978886850"
+        href="https://wa.me/593990981644"
         target="_blank"
         rel="noreferrer"
         aria-label="WhatsApp Marca Estilo"
