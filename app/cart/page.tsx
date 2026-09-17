@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { obtenerBodegas } from "../lib/bodegas-db";
 import { getSnapshotPricing } from "../lib/pricing";
 import { useUser } from "../context/UserContext";
+import { useSiteSettings } from "../context/SiteSettingsContext";
 import BottomBarPublic from "../components/BottomBarPublic";
 import { obtenerAtributos } from "../lib/atributos-db";
 import ModalTransferencia from "../components/ModalTransferencia";
@@ -64,6 +65,7 @@ function resolvePersonalizacionFields(item: any): { nombre: string; valor: strin
 // --- Pagina principal del carrito
 export default function CartPage() {
   const { carrito: carritoRaw, removeCarrito, addCarrito } = useUser();
+  const { settings } = useSiteSettings();
   const carrito = carritoRaw as any[];
   const [error, setError] = useState("");
   const { isLogged } = useUser();
@@ -189,7 +191,7 @@ export default function CartPage() {
     // Si se abre después de un await, el navegador lo bloquea sin avisar.
     const whatsappWindow = window.open("", "_blank");
 
-    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "593990981644";
+    const whatsappNumber = settings.whatsappNumber;
     const message = await generateWhatsAppMessage();
     const url = `https://wa.me/${whatsappNumber}?text=${message}`;
 
@@ -257,7 +259,7 @@ export default function CartPage() {
       </div>
       <a
         href="/products-by-category"
-        className="mt-2 inline-flex items-center gap-2 text-white bg-black border border-white/15 hover:border-red-600 hover:shadow-md font-semibold px-6 py-2.5 rounded-xl transition-colors shadow"
+        className="mt-2 inline-flex items-center gap-2 text-white bg-black border border-white/15 hover:border-[#7B9BC0] hover:shadow-md font-semibold px-6 py-2.5 rounded-xl transition-colors shadow"
       >
         <span className="material-icons-round text-white text-base">storefront</span>
         Ver productos
@@ -265,9 +267,9 @@ export default function CartPage() {
     </div>
   );
 
- return (
+  return (
     <>
-      <div className="min-h-screen text-white bg-black transition-colors">
+      <div className="min-h-screen text-white transition-colors">
         <main className="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
           <div className="flex items-center gap-3 mb-6">
             <h1 className="text-2xl sm:text-3xl font-bold text-white">
@@ -302,7 +304,7 @@ export default function CartPage() {
                   return (
                     <div
                       key={itemKey}
-                      className="bg-black rounded-2xl border border-[#DAA520] shadow-sm p-4 flex gap-3 sm:gap-4 items-start"
+                      className="bg-black rounded-2xl border border-[#7B9BC0] shadow-sm p-4 flex gap-3 sm:gap-4 items-start"
                     >
                       <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl overflow-hidden bg-[var(--muted)] border border-[var(--border)] flex items-center justify-center">
                         <img
@@ -313,16 +315,16 @@ export default function CartPage() {
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <p className="font-semibold text-sm sm:text-base leading-tight line-clamp-2 text-white">
+                        <p className="font-semibold text-sm sm:text-base leading-tight line-clamp-2 text-[var(--text)]">
                           {p.nombre}
                         </p>
                         {p.selectedTalla && p.selectedColor && (
-                          <p className="text-xs text-white mt-0.5">
+                          <p className="text-xs text-[var(--textSecondary)] mt-0.5">
                             Talla {p.selectedTalla} · Color {p.selectedColor}
                           </p>
                         )}
                         {p.selectedVariations && p.variationAttributeIds && p.variationAttributeIds.length > 0 && (
-                          <p className="text-xs text-white mt-0.5">
+                          <p className="text-xs text-[var(--textSecondary)] mt-0.5">
                             {p.variationAttributeIds
                               .map((attrId: string) => {
                                 const atributo = atributos.find((a: any) => a.id === attrId);
@@ -338,14 +340,15 @@ export default function CartPage() {
                         {/* Personalización */}
                         {personalizacionFields.length > 0 && (
                           <div className="mt-1.5 rounded-lg border p-2 flex flex-col gap-0.5"
-                            style={{ borderColor: "#DAA520", background: "black" }}>
-                            <span className="text-[10px] font-semibold uppercase tracking-wide flex items-center gap-1 text-white">
+                            style={{ borderColor: "red", background: "black" }}>
+                            <span className="text-[10px] font-semibold uppercase tracking-wide flex items-center gap-1"
+                              style={{ color: "var(--textSecondary)" }}>
                               <span className="material-icons-round text-xs">auto_awesome</span>
                               Personalización
                             </span>
                             {personalizacionFields.map((campo, idx) => (
-                              <span key={idx} className="text-xs text-white">
-                                <span className="text-white">{campo.nombre}:</span> {campo.valor}
+                              <span key={idx} className="text-xs text-[var(--text)]">
+                                <span className="text-[var(--textSecondary)]">{campo.nombre}:</span> {campo.valor}
                               </span>
                             ))}
                           </div>
@@ -353,15 +356,15 @@ export default function CartPage() {
 
                         <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                           {hasDiscount && (
-                            <span className="text-xs text-white line-through">
+                            <span className="text-xs text-[var(--textSecondary)] line-through">
                               ${fakeOldPrice?.toFixed(2)}
                             </span>
                           )}
-                          <span className="text-sm font-bold text-white">
+                          <span className="text-sm font-bold text-[var(--text)]">
                             ${finalPrice.toFixed(2)}
                           </span>
                           {hasDiscount && (
-                            <span className="text-[10px] font-bold bg-[#DAA520]/10 text-[#DAA520] px-1.5 py-0.5 rounded-full">
+                            <span className="text-[10px] font-bold bg-red-100 text-[#375d87] px-1.5 py-0.5 rounded-full">
                               -{discount}%
                             </span>
                           )}
@@ -371,33 +374,33 @@ export default function CartPage() {
                           <div className="flex items-center gap-1 bg-[var(--muted)] rounded-lg p-0.5">
                             <button
                               onClick={() => handleCantidad(itemKey, (p.cantidad || 1) - 1)}
-                              className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-[var(--card)] transition-colors text-white font-bold text-base"
+                              className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-[var(--card)] transition-colors text-[var(--text)] font-bold text-base"
                             >
                               -
                             </button>
-                            <span className="w-7 text-center text-sm font-semibold text-white">
+                            <span className="w-7 text-center text-sm font-semibold text-[var(--text)]">
                               {p.cantidad || 1}
                             </span>
                             <button
                               onClick={() => handleCantidad(itemKey, (p.cantidad || 1) + 1)}
-                              className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-[var(--card)] transition-colors text-white font-bold text-base"
+                              className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-[var(--card)] transition-colors text-[var(--text)] font-bold text-base"
                             >
                               +
                             </button>
                           </div>
-                          <span className="text-xs text-white">
+                          <span className="text-xs text-[var(--textSecondary)]">
                             {availableStock} en stock
                           </span>
                         </div>
                       </div>
 
                       <div className="flex flex-col items-end justify-between h-full gap-3 shrink-0">
-                        <span className="font-bold text-sm sm:text-base text-white">
+                        <span className="font-bold text-sm sm:text-base text-[var(--text)]">
                           ${lineTotal.toFixed(2)}
                         </span>
                         <button
                           onClick={() => removeCarrito(itemKey)}
-                          className="text-white hover:text-red-500 transition-colors"
+                          className="text-[var(--textSecondary)] hover:text-[#7B9BC0] transition-colors"
                           title="Eliminar"
                         >
                           <span className="material-icons-round text-xl">delete_outline</span>
@@ -410,7 +413,7 @@ export default function CartPage() {
 
                 <a
                   href="/products-by-category"
-                  className="inline-flex items-center gap-1.5 text-sm text-white hover:text-[#DAA520] hover:underline mt-1 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm text-white hover:text-[#7B9BC0] hover:underline mt-1 transition-colors"
                 >
                   <span className="material-icons-round text-base">arrow_back</span>
                   Continuar comprando
@@ -430,7 +433,7 @@ export default function CartPage() {
                       </div>
 
                     </div>
-                    <div className="border-t border-[#DAA520] mt-3 pt-3 flex justify-between font-bold text-base">
+                    <div className="border-t border-[#7B9BC0] mt-3 pt-3 flex justify-between font-bold text-base">
                       <span className="text-white">Total</span>
                       <span className="text-white">${total.toFixed(2)}</span>
                     </div>
@@ -439,7 +442,7 @@ export default function CartPage() {
                   <div className="space-y-2.5">
                     <button
                       onClick={handleGenerarOrden}
-                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-[#DAA520] hover:bg-[#c2940f] text-black font-extrabold text-sm rounded-xl transition-colors shadow-md"
+                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-[#7B9BC0] hover:bg-[#7B9BC0] text-white font-extrabold text-sm rounded-xl transition-colors shadow-md"
                       title="Enviar pedido por WhatsApp"
                     >
                       <span className="material-icons-round text-base">chat</span>
@@ -448,15 +451,13 @@ export default function CartPage() {
 
                     <button
                       onClick={handleAbrirTransferencia}
-                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-black border border-white/15 hover:border-[#DAA520] text-white font-bold text-sm rounded-xl transition-colors"
+                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-black border border-white/15 hover:border-[#7B9BC0] text-white font-bold text-sm rounded-xl transition-colors"
                       title="Pagar el 30% inicial por transferencia bancaria"
                     >
                       <span className="material-icons-round text-base">account_balance</span>
                       Pagar por Transferencia Bancaria
                     </button>
-                    <p className="text-[11px] text-center text-white">
-                      Reserva tu pedido con un 30% inicial. El resto se coordina por WhatsApp.
-                    </p>
+
                   </div>
                 </div>
               </div>
@@ -475,3 +476,6 @@ export default function CartPage() {
     </>
   );
 }
+
+
+
